@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claro Honduras | Tecnología e Internet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --claro-red: #ee1c25;
+            --claro-red-hover: #c4141b;
+            --dark-blue: #003366;
+            --light-gray: #f8f9fa;
+            --text-main: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            color: var(--claro-red);
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hn-flag {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #ddd;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--claro-red);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--claro-red);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1556656793-062ff9878273?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--claro-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: var(--claro-red-hover);
+            box-shadow: 0 10px 20px rgba(238, 28, 37, 0.3);
+        }
+
+        /* --- Products Grid --- */
+        .section-padding {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+        }
+
+        .filter-bar {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            width: 300px;
+            outline: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .badge {
+            background: #e1f5fe;
+            color: #01579b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--claro-red);
+            margin: 0.5rem 0;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* --- Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 1001;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-total {
+            padding-top: 1rem;
+            border-top: 2px solid var(--claro-red);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Forms --- */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            #cart-sidebar { width: 100%; right: -100%; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .search-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img class="hn-flag" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Flag_of_Honduras.svg" alt="Honduras">
+            <span class="logo-text">Claro HN</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Quiénes Somos</a></li>
+                <li><a href="#catalog">Catálogo</a></li>
+                <li><a href="#contact">Soporte</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>Toda la tecnología en un solo lugar</h1>
+            <p>Importamos los mejores smartphones, routers y accesorios para que nunca pierdas la conexión en Honduras.</p>
+            <a href="#catalog" class="btn-primary">Ver catálogo móvil</a>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="contact-container">
+            <div class="section-title">
+                <h2>¿Por qué elegirnos?</h2>
+                <p>Respaldo internacional con transparencia local.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <i class="fas fa-shield-alt" style="color: var(--claro-red); font-size: 2rem;"></i>
+                    <h3>Seguridad Garantizada</h3>
+                    <p>Todos nuestros equipos son importados legalmente y cuentan con 1 año de garantía.</p>
+                </div>
+                <div>
+                    <i class="fas fa-shipping-fast" style="color: var(--claro-red); font-size: 2rem;"></i>
+                    <h3>Proceso Directo</h3>
+                    <p>Sin intermediarios. Traemos tecnología de USA, China y Europa directo a tus manos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="section-padding">
+        <div class="section-title">
+            <h2>Catálogo de Importación</h2>
+            <p>Celulares, Routers de alta potencia y Accesorios Originales.</p>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar modelo, marca o año..." onkeyup="filterProducts()">
+        </div>
+
+        <div class="grid" id="productGrid">
+            </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="background: #eee;">
+        <div class="contact-container">
+            <div class="section-title">
+                <h2>Soporte y Contacto</h2>
+                <p>¿Tienes dudas? Estamos para ayudarte 24/7.</p>
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Consulta</label>
+                    <textarea rows="4" placeholder="¿En qué podemos ayudarte?"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p><i class="fas fa-phone"></i> +504 9742-2946</p>
+                <p><i class="fas fa-map-marker-alt"></i> Tegucigalpa, Honduras</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <i class="fas fa-times" style="cursor: pointer;" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            </div>
+        <div class="cart-total" id="cartTotalDisplay">
+            Total: L 0.00
+        </div>
+        <button class="btn-primary" style="width: 100%; border-radius: 10px;" onclick="checkout()">
+            <i class="fab fa-whatsapp"></i> Finalizar Pedido
+        </button>
+    </div>
+
+    <a href="https://wa.me/50497422946" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 Claro Honduras Importaciones. Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Sitio diseñado para la mejor experiencia móvil en Honduras.</p>
+    </footer>
+
+    <script>
+        // --- DATA DE PRODUCTOS ---
+        const products = [
+            { id: 'IP15', name: 'iPhone 15 Pro Max', price: 32500, year: 2024, brand: 'Apple', img: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?q=80&w=500', status: 'Disponible' },
+            { id: 'S24U', name: 'Samsung S24 Ultra', price: 29800, year: 2024, brand: 'Samsung', img: 'https://images.unsplash.com/photo-1707231458022-c3f25c767468?q=80&w=500', status: 'Importado' },
+            { id: 'RT01', name: 'Router TP-Link Archer AX55', price: 2450, year: 2023, brand: 'TP-Link', img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=500', status: 'Disponible' },
+            { id: 'P8P', name: 'Google Pixel 8 Pro', price: 21000, year: 2024, brand: 'Google', img: 'https://images.unsplash.com/photo-1696429175928-793a1cdef1d3?q=80&w=500', status: 'Importado' },
+            { id: 'CBL6', name: 'Cable USB-C Carga Rápida', price: 450, year: 2024, brand: 'Anker', img: 'https://images.unsplash.com/photo-1589492477829-5e65395b66cc?q=80&w=500', status: 'Disponible' },
+            { id: 'S23', name: 'Samsung Galaxy S23', price: 18500, year: 2023, brand: 'Samsung', img: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?q=80&w=500', status: 'Disponible' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('claro_cart')) || [];
+
+        // --- FUNCIONES CORE ---
+
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = items.map(p => `
+                <div class="card">
+                    <span class="badge">${p.status}</span>
+                    <img src="${p.img}" alt="${p.name}" class="card-img">
+                    <div class="card-body">
+                        <small>${p.brand} | ${p.year}</small>
+                        <h3>${p.name}</h3>
+                        <p class="price">L ${p.price.toLocaleString()}</p>
+                        <button class="btn-add" onclick="addToCart('${p.id}')">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            // Feedback visual
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-check"></i> Agregado';
+            btn.style.background = '#25d366';
+            setTimeout(() => {
+                btn.innerHTML = 'Agregar al carrito';
+                btn.style.background = 'var(--dark-blue)';
+            }, 1500);
+        }
+
+        function updateCart() {
+            localStorage.setItem('claro_cart', JSON.stringify(cart));
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+            
+            container.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.img}">
+                    <div style="flex-grow:1">
+                        <h4>${item.name}</h4>
+                        <small>L ${item.price.toLocaleString()}</small>
+                    </div>
+                    <i class="fas fa-trash" style="color:red; cursor:pointer" onclick="removeFromCart(${index})"></i>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+            totalDisplay.innerText = `Total: L ${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.brand.toLowerCase().includes(query) || 
+                p.year.toString().includes(query)
+            );
+            renderProducts(filtered);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("El carrito está vacío");
+                return;
+            }
+
+            const phone = "50497422946";
+            let message = "Hola 😊 Me interesa cotizar y conocer disponibilidad de estos celulares que vi en su web:\n\n";
+            
+            cart.forEach((item, i) => {
+                message += `${i+1}. *${item.name}* (${item.year})\n`;
+                message += `   ID: ${item.id} - Precio: L ${item.price.toLocaleString()}\n\n`;
+            });
+
+            const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+            message += `*Total Referencial: L ${total.toLocaleString()}*\n\n`;
+            message += "¿Me confirmas disponibilidad y próximos pasos para coordinar la compra? Gracias.";
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+        }
+
+        // --- INICIALIZACIÓN ---
+        window.onload = () => {
+            renderProducts(products);
+            updateCart();
+        };
+
+        // Cerrar carrito al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('cart-sidebar');
+            const cartIcon = document.querySelector('.cart-icon');
+            if (!sidebar.contains(e.target) && !cartIcon.contains(e.target) && sidebar.classList.contains('active')) {
+                toggleCart();
+            }
+        });
+    </script>
+</body>
+</html>
